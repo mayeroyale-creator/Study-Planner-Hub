@@ -3,13 +3,31 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: StudyFlow API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: subjects
+    description: Subject/course management
+  - name: timetable
+    description: Timetable schedule management
+  - name: assignments
+    description: Assignment tracker
+  - name: grades
+    description: GPA tracker and grade records
+  - name: todos
+    description: To-do list management
+  - name: goals
+    description: Goal setter
+  - name: subtasks
+    description: Goal sub-tasks
+  - name: pomodoro
+    description: Pomodoro session tracking
+  - name: dashboard
+    description: Dashboard aggregated data
 paths:
   /healthz:
     get:
@@ -24,6 +42,620 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ─── DASHBOARD ────────────────────────────────────────────────────────────
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard summary
+      description: Returns aggregated data for the dashboard overview
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  # ─── SUBJECTS ─────────────────────────────────────────────────────────────
+  /subjects:
+    get:
+      operationId: getSubjects
+      tags: [subjects]
+      summary: List all subjects
+      responses:
+        "200":
+          description: List of subjects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subject"
+    post:
+      operationId: createSubject
+      tags: [subjects]
+      summary: Create a subject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubjectInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+
+  /subjects/{id}:
+    get:
+      operationId: getSubject
+      tags: [subjects]
+      summary: Get a subject by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Subject found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateSubject
+      tags: [subjects]
+      summary: Update a subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubjectUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+    delete:
+      operationId: deleteSubject
+      tags: [subjects]
+      summary: Delete a subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── TIMETABLE ────────────────────────────────────────────────────────────
+  /timetable:
+    get:
+      operationId: getTimetableEntries
+      tags: [timetable]
+      summary: List all timetable entries
+      responses:
+        "200":
+          description: List of timetable entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimetableEntry"
+    post:
+      operationId: createTimetableEntry
+      tags: [timetable]
+      summary: Create a timetable entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TimetableEntryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimetableEntry"
+
+  /timetable/{id}:
+    patch:
+      operationId: updateTimetableEntry
+      tags: [timetable]
+      summary: Update a timetable entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TimetableEntryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimetableEntry"
+    delete:
+      operationId: deleteTimetableEntry
+      tags: [timetable]
+      summary: Delete a timetable entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── ASSIGNMENTS ──────────────────────────────────────────────────────────
+  /assignments:
+    get:
+      operationId: getAssignments
+      tags: [assignments]
+      summary: List all assignments
+      responses:
+        "200":
+          description: List of assignments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Assignment"
+    post:
+      operationId: createAssignment
+      tags: [assignments]
+      summary: Create an assignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssignmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assignment"
+
+  /assignments/{id}:
+    patch:
+      operationId: updateAssignment
+      tags: [assignments]
+      summary: Update an assignment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssignmentUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assignment"
+    delete:
+      operationId: deleteAssignment
+      tags: [assignments]
+      summary: Delete an assignment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── GRADES / GPA ─────────────────────────────────────────────────────────
+  /grades:
+    get:
+      operationId: getGradeEntries
+      tags: [grades]
+      summary: List all grade entries
+      responses:
+        "200":
+          description: List of grade entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GradeEntry"
+    post:
+      operationId: createGradeEntry
+      tags: [grades]
+      summary: Create a grade entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GradeEntryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GradeEntry"
+
+  /grades/{id}:
+    patch:
+      operationId: updateGradeEntry
+      tags: [grades]
+      summary: Update a grade entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GradeEntryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GradeEntry"
+    delete:
+      operationId: deleteGradeEntry
+      tags: [grades]
+      summary: Delete a grade entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /grades/summary:
+    get:
+      operationId: getGpaSummary
+      tags: [grades]
+      summary: Get GPA summary
+      description: Returns calculated GPA, total credits, and breakdown by semester
+      responses:
+        "200":
+          description: GPA summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GpaSummary"
+
+  # ─── TO-DO ────────────────────────────────────────────────────────────────
+  /todos:
+    get:
+      operationId: getTodos
+      tags: [todos]
+      summary: List all to-do items
+      responses:
+        "200":
+          description: List of to-do items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TodoItem"
+    post:
+      operationId: createTodo
+      tags: [todos]
+      summary: Create a to-do item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+
+  /todos/{id}:
+    patch:
+      operationId: updateTodo
+      tags: [todos]
+      summary: Update a to-do item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+    delete:
+      operationId: deleteTodo
+      tags: [todos]
+      summary: Delete a to-do item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── GOALS ────────────────────────────────────────────────────────────────
+  /goals:
+    get:
+      operationId: getGoals
+      tags: [goals]
+      summary: List all goals
+      responses:
+        "200":
+          description: List of goals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Goal"
+    post:
+      operationId: createGoal
+      tags: [goals]
+      summary: Create a goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+
+  /goals/{id}:
+    patch:
+      operationId: updateGoal
+      tags: [goals]
+      summary: Update a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+    delete:
+      operationId: deleteGoal
+      tags: [goals]
+      summary: Delete a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── SUBTASKS ─────────────────────────────────────────────────────────────
+  /goals/{goalId}/subtasks:
+    get:
+      operationId: getSubtasks
+      tags: [subtasks]
+      summary: List subtasks for a goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of subtasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subtask"
+    post:
+      operationId: createSubtask
+      tags: [subtasks]
+      summary: Create a subtask for a goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubtaskInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subtask"
+
+  /goals/{goalId}/subtasks/{subtaskId}:
+    patch:
+      operationId: updateSubtask
+      tags: [subtasks]
+      summary: Update a subtask
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: subtaskId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubtaskUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subtask"
+    delete:
+      operationId: deleteSubtask
+      tags: [subtasks]
+      summary: Delete a subtask
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: subtaskId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── POMODORO ─────────────────────────────────────────────────────────────
+  /pomodoro/sessions:
+    get:
+      operationId: getPomodoroSessions
+      tags: [pomodoro]
+      summary: List pomodoro sessions
+      responses:
+        "200":
+          description: List of pomodoro sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PomodoroSession"
+    post:
+      operationId: logPomodoroSession
+      tags: [pomodoro]
+      summary: Log a completed pomodoro session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PomodoroSessionInput"
+      responses:
+        "201":
+          description: Session logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PomodoroSession"
+
+  /pomodoro/today:
+    get:
+      operationId: getTodayPomodoro
+      tags: [pomodoro]
+      summary: Get today's pomodoro stats
+      responses:
+        "200":
+          description: Today's pomodoro stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodayPomodoroStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +666,463 @@ components:
       required:
         - status
 
+    # ─── DASHBOARD ──────────────────────────────────────────────────────────
+    DashboardSummary:
+      type: object
+      required:
+        - todayClasses
+        - upcomingAssignments
+        - activeTodos
+        - highPriorityGoals
+        - todayPomodoroBlocks
+      properties:
+        todayClasses:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimetableEntry"
+        upcomingAssignments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Assignment"
+        activeTodos:
+          type: array
+          items:
+            $ref: "#/components/schemas/TodoItem"
+        highPriorityGoals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Goal"
+        todayPomodoroBlocks:
+          type: integer
+        currentGpa:
+          type: ["number", "null"]
+        totalSubjects:
+          type: integer
+        pendingAssignmentsCount:
+          type: integer
+
+    # ─── SUBJECT ────────────────────────────────────────────────────────────
+    Subject:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: ["string", "null"]
+        professor:
+          type: ["string", "null"]
+        room:
+          type: ["string", "null"]
+        studyNotes:
+          type: ["string", "null"]
+        color:
+          type: string
+        createdAt:
+          type: string
+
+    SubjectInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+        professor:
+          type: string
+        room:
+          type: string
+        studyNotes:
+          type: string
+        color:
+          type: string
+
+    SubjectUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+        professor:
+          type: string
+        room:
+          type: string
+        studyNotes:
+          type: string
+        color:
+          type: string
+
+    # ─── TIMETABLE ──────────────────────────────────────────────────────────
+    TimetableEntry:
+      type: object
+      required: [id, dayOfWeek, startTime, endTime, createdAt]
+      properties:
+        id:
+          type: integer
+        subjectId:
+          type: ["integer", "null"]
+        subjectName:
+          type: ["string", "null"]
+        subjectColor:
+          type: ["string", "null"]
+        dayOfWeek:
+          type: integer
+          description: "0=Sunday, 1=Monday, ..., 6=Saturday"
+        startTime:
+          type: string
+          description: "HH:MM format"
+        endTime:
+          type: string
+          description: "HH:MM format"
+        location:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TimetableEntryInput:
+      type: object
+      required: [dayOfWeek, startTime, endTime]
+      properties:
+        subjectId:
+          type: integer
+        dayOfWeek:
+          type: integer
+        startTime:
+          type: string
+        endTime:
+          type: string
+        location:
+          type: string
+
+    TimetableEntryUpdate:
+      type: object
+      properties:
+        subjectId:
+          type: integer
+        dayOfWeek:
+          type: integer
+        startTime:
+          type: string
+        endTime:
+          type: string
+        location:
+          type: string
+
+    # ─── ASSIGNMENT ─────────────────────────────────────────────────────────
+    Assignment:
+      type: object
+      required: [id, title, priority, status, createdAt]
+      properties:
+        id:
+          type: integer
+        subjectId:
+          type: ["integer", "null"]
+        subjectName:
+          type: ["string", "null"]
+        subjectColor:
+          type: ["string", "null"]
+        title:
+          type: string
+        dueDate:
+          type: ["string", "null"]
+        priority:
+          type: string
+          enum: [low, medium, high]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AssignmentInput:
+      type: object
+      required: [title, priority, status]
+      properties:
+        subjectId:
+          type: integer
+        title:
+          type: string
+        dueDate:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        notes:
+          type: string
+
+    AssignmentUpdate:
+      type: object
+      properties:
+        subjectId:
+          type: integer
+        title:
+          type: string
+        dueDate:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        notes:
+          type: string
+
+    # ─── GRADE ENTRY ────────────────────────────────────────────────────────
+    GradeEntry:
+      type: object
+      required: [id, courseName, creditUnits, grade, gradePoints, createdAt]
+      properties:
+        id:
+          type: integer
+        subjectId:
+          type: ["integer", "null"]
+        courseName:
+          type: string
+        creditUnits:
+          type: number
+        grade:
+          type: string
+        gradePoints:
+          type: number
+          description: "0.0 to 4.0 scale"
+        semester:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    GradeEntryInput:
+      type: object
+      required: [courseName, creditUnits, grade, gradePoints]
+      properties:
+        subjectId:
+          type: integer
+        courseName:
+          type: string
+        creditUnits:
+          type: number
+        grade:
+          type: string
+        gradePoints:
+          type: number
+        semester:
+          type: string
+
+    GradeEntryUpdate:
+      type: object
+      properties:
+        subjectId:
+          type: integer
+        courseName:
+          type: string
+        creditUnits:
+          type: number
+        grade:
+          type: string
+        gradePoints:
+          type: number
+        semester:
+          type: string
+
+    GpaSummary:
+      type: object
+      required: [currentGpa, totalCredits, entries]
+      properties:
+        currentGpa:
+          type: number
+        totalCredits:
+          type: number
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/GradeEntry"
+        semesterBreakdown:
+          type: array
+          items:
+            type: object
+            required: [semester, gpa, credits]
+            properties:
+              semester:
+                type: string
+              gpa:
+                type: number
+              credits:
+                type: number
+
+    # ─── TODO ───────────────────────────────────────────────────────────────
+    TodoItem:
+      type: object
+      required: [id, title, category, completed, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+          enum: [personal, urgent, study_session]
+        dueDate:
+          type: ["string", "null"]
+        completed:
+          type: boolean
+        createdAt:
+          type: string
+
+    TodoInput:
+      type: object
+      required: [title, category]
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          enum: [personal, urgent, study_session]
+        dueDate:
+          type: string
+
+    TodoUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          enum: [personal, urgent, study_session]
+        dueDate:
+          type: string
+        completed:
+          type: boolean
+
+    # ─── GOAL ───────────────────────────────────────────────────────────────
+    Goal:
+      type: object
+      required: [id, title, type, progress, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          enum: [short_term, long_term]
+        targetDate:
+          type: ["string", "null"]
+        progress:
+          type: integer
+          description: "0 to 100"
+        subtasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/Subtask"
+        createdAt:
+          type: string
+
+    GoalInput:
+      type: object
+      required: [title, type]
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [short_term, long_term]
+        targetDate:
+          type: string
+        progress:
+          type: integer
+
+    GoalUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [short_term, long_term]
+        targetDate:
+          type: string
+        progress:
+          type: integer
+
+    # ─── SUBTASK ────────────────────────────────────────────────────────────
+    Subtask:
+      type: object
+      required: [id, goalId, title, completed]
+      properties:
+        id:
+          type: integer
+        goalId:
+          type: integer
+        title:
+          type: string
+        completed:
+          type: boolean
+        sortOrder:
+          type: integer
+
+    SubtaskInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        sortOrder:
+          type: integer
+
+    SubtaskUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        completed:
+          type: boolean
+        sortOrder:
+          type: integer
+
+    # ─── POMODORO ───────────────────────────────────────────────────────────
+    PomodoroSession:
+      type: object
+      required: [id, date, completedBlocks, createdAt]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: "YYYY-MM-DD"
+        completedBlocks:
+          type: integer
+        totalFocusMinutes:
+          type: integer
+        createdAt:
+          type: string
+
+    PomodoroSessionInput:
+      type: object
+      required: [date, completedBlocks]
+      properties:
+        date:
+          type: string
+        completedBlocks:
+          type: integer
+        totalFocusMinutes:
+          type: integer
+
+    TodayPomodoroStats:
+      type: object
+      required: [date, completedBlocks, totalFocusMinutes]
+      properties:
+        date:
+          type: string
+        completedBlocks:
+          type: integer
+        totalFocusMinutes:
+          type: integer
