@@ -33,7 +33,7 @@ export default function GpaTracker() {
     courseName: "",
     creditUnits: "3",
     grade: "A",
-    semester: "Fall 2023"
+    semester: "First Semester"
   })
 
   const [targetGpa, setTargetGpa] = useState("4.5")
