@@ -12,10 +12,10 @@ import { getGetGpaSummaryQueryKey, getGetGradeEntriesQueryKey } from "@workspace
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from "recharts"
 
 const GRADE_POINTS: Record<string, number> = {
-  "A+": 4.0, "A": 4.0, "A-": 3.7,
-  "B+": 3.3, "B": 3.0, "B-": 2.7,
-  "C+": 2.3, "C": 2.0, "C-": 1.7,
-  "D+": 1.3, "D": 1.0, "F": 0.0
+  "A+": 5.0, "A": 5.0, "A-": 4.7,
+  "B+": 4.3, "B": 4.0, "B-": 3.7,
+  "C+": 3.3, "C": 3.0, "C-": 2.7,
+  "D+": 2.3, "D": 2.0, "F": 0.0
 }
 
 export default function GpaTracker() {
@@ -36,7 +36,7 @@ export default function GpaTracker() {
     semester: "Fall 2023"
   })
 
-  const [targetGpa, setTargetGpa] = useState("3.8")
+  const [targetGpa, setTargetGpa] = useState("4.5")
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -181,7 +181,7 @@ export default function GpaTracker() {
                 <BarChart data={gpaData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                   <XAxis dataKey="semester" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
-                  <YAxis domain={[0, 4.0]} tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
+                  <YAxis domain={[0, 5.0]} tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
                   <Tooltip 
                     cursor={{ fill: 'hsl(var(--muted))' }}
                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
